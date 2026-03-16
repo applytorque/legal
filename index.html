@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Old School</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0A0A0F; color: #fff; font-family: -apple-system, BlinkMacSystemFont, sans-serif; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
+  .logo { font-size: 48px; margin-bottom: 16px; }
+  h1 { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
+  .subtitle { color: rgba(255,255,255,0.6); font-size: 16px; margin-bottom: 48px; text-align: center; }
+  .badge { color: #A855F7; font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; }
+  .stores { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .store-btn { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 14px 24px; cursor: pointer; text-decoration: none; color: #fff; transition: background 0.2s; }
+  .store-btn:hover { background: rgba(255,255,255,0.1); }
+  .store-icon { font-size: 28px; }
+  .store-info { text-align: left; }
+  .store-label { font-size: 11px; color: rgba(255,255,255,0.5); }
+  .store-name { font-size: 16px; font-weight: 600; }
+  .coming-soon { font-size: 11px; color: #A855F7; margin-top: 2px; }
+  .toast { margin-top: 12px; background: rgba(168,85,247,0.15); border: 1px solid rgba(168,85,247,0.3); border-radius: 8px; padding: 8px 16px; font-size: 13px; color: #A855F7; display: none; }
+  nav { position: fixed; bottom: 24px; display: flex; gap: 24px; }
+  nav a { color: rgba(255,255,255,0.4); font-size: 13px; text-decoration: none; }
+  nav a:hover { color: #fff; }
+</style>
+</head>
+<body>
+  <div class="badge">Coming Soon</div>
+  <div class="logo">📖</div>
+  <h1>The Old School</h1>
+  <p class="subtitle">Comics & Stories — Coming soon to your favourite platform</p>
+  <div class="stores">
+    <a class="store-btn" onclick="notify(event)" href="#">
+      <div class="store-icon">🤖</div>
+      <div class="store-info">
+        <div class="store-label">Get it on</div>
+        <div class="store-name">Google Play</div>
+        <div class="coming-soon">Coming Soon</div>
+      </div>
+    </a>
+    <a class="store-btn" onclick="notify(event)" href="#">
+      <div class="store-icon">🍎</div>
+      <div class="store-info">
+        <div class="store-label">Download on the</div>
+        <div class="store-name">App Store</div>
+        <div class="coming-soon">Coming Soon</div>
+      </div>
+    </a>
+  </div>
+  <div class="toast" id="toast">We will notify you when the app launches! 🚀</div>
+  <nav>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Service</a>
+  </nav>
+  <script>
+    function notify(e) {
+      e.preventDefault();
+      var t = document.getElementById("toast");
+      t.style.display = "block";
+      setTimeout(function(){ t.style.display = "none"; }, 3000);
+    }
+  </script>
+</body>
+</html>
